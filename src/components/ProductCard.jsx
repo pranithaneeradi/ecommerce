@@ -1,8 +1,4 @@
-import { useContext } from "react"
 import { Link } from "react-router-dom"
-
-import { CartContext } from "../context/CartContext"
-import { WishlistContext } from "../context/WishlistContext"
 
 function ProductCard({
   id,
@@ -12,71 +8,87 @@ function ProductCard({
   rating
 }) {
 
-  const { addToCart } = useContext(CartContext)
-
-  const { addToWishlist } = useContext(WishlistContext)
-
-  const product = {
-    id,
-    title,
-    price,
-    image
-  }
-
   return (
-    <div className="border rounded-xl p-4 shadow-lg">
+    <div
+      className="
+        border
+        border-purple-700
+        rounded-2xl
+        p-6
+        shadow-lg
+        bg-gradient-to-b
+        from-black
+        to-purple-950
+        transition-all
+        duration-300
+        hover:scale-105
+        hover:shadow-purple-500/50
+        hover:shadow-2xl
+        hover:-translate-y-2
+        cursor-pointer
+      "
+    >
 
       <Link to={`/product/${id}`}>
 
         <img
           src={image}
           alt={title}
-          className="w-full h-48 object-contain rounded-lg"
+          className="
+            h-52
+            w-full
+            object-contain
+            mb-4
+            transition-transform
+            duration-300
+            hover:scale-110
+          "
         />
 
-        <h2 className="text-xl font-bold mt-3">
+        <h2 className="text-xl font-bold mb-3 line-clamp-2 text-white">
           {title}
         </h2>
 
+        <p className="text-2xl font-bold text-purple-400 mb-3">
+          ₹{price}
+        </p>
+
+        {rating && (
+          <div className="flex items-center gap-2 mb-4">
+
+            <span className="text-yellow-400 text-lg">
+              ⭐
+            </span>
+
+            <p className="text-white">
+              {rating.rate} ({rating.count} reviews)
+            </p>
+
+          </div>
+        )}
+
+        <button
+          className="
+            bg-purple-700
+            hover:bg-purple-800
+            hover:scale-105
+            active:scale-95
+            transition-all
+            duration-300
+            text-white
+            px-6
+            py-3
+            rounded-xl
+            w-full
+            font-semibold
+            shadow-lg
+            hover:shadow-purple-500/50
+          "
+        >
+          View Product
+        </button>
+
       </Link>
-
-      <p className="text-gray-600 mt-2">
-        ₹{price}
-      </p>
-
-      <div className="flex items-center gap-2 mt-2 mb-4">
-
-        <p className="text-yellow-500 text-xl">
-          ⭐
-        </p>
-
-        <p>
-          {rating?.rate}
-        </p>
-
-        <p className="text-gray-500">
-          ({rating?.count} reviews)
-        </p>
-
-      </div>
-
-      <div className="flex gap-3">
-
-        <button
-          onClick={() => addToCart(product)}
-          className="bg-black text-white px-4 py-2 rounded-lg"
-        >
-          Add to Cart
-        </button>
-
-        <button
-          onClick={() => addToWishlist(product)}
-          className="bg-pink-500 text-white px-4 py-2 rounded-lg"
-        >
-          ❤️
-        </button>
-
-      </div>
 
     </div>
   )

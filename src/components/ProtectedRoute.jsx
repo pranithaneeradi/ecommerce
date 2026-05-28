@@ -5,9 +5,10 @@ import { AuthContext } from "../context/AuthContext"
 
 function ProtectedRoute({ children }) {
 
-  const { user } = useContext(AuthContext)
+  const { isLoggedIn } = useContext(AuthContext)
 
-  if (!user) {
+  if (!isLoggedIn) {
+
     return <Navigate to="/login" />
   }
 

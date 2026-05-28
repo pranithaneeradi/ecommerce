@@ -1,37 +1,31 @@
-import { createContext, useState, useEffect } from "react"
+import { createContext, useState } from "react"
 
 export const AuthContext = createContext()
 
 function AuthProvider({ children }) {
 
-  const [user, setUser] = useState(null)
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    localStorage.getItem("isLoggedIn") === "true"
+  )
 
-  useEffect(() => {
+  function login() {
 
-    const storedUser = localStorage.getItem("user")
+    setIsLoggedIn(true)
 
-    if (storedUser) {
-      setUser(storedUser)
-    }
-
-  }, [])
-
-  function login(username) {
-
-    localStorage.setItem("user", username)
-    setUser(username)
+    localStorage.setItem("isLoggedIn", "true")
   }
 
   function logout() {
 
-    localStorage.removeItem("user")
-    setUser(null)
+    setIsLoggedIn(false)
+
+    localStorage.removeItem("isLoggedIn")
   }
 
   return (
     <AuthContext.Provider
       value={{
-        user,
+        isLoggedIn,
         login,
         logout
       }}
